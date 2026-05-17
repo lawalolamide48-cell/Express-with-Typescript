@@ -1,0 +1,77 @@
+ESTABLISHING A CONNECTION WITH DATABASE
+DATABASES are the backbone of how modern systems store, organize and retrieve information.
+Databases fall into two broad families such as SQL and Multiple NoSQL
+TYPES
+Relational Databases (RDBMS)
+-organize data into tables with rows and columns.
+-Use SQL ( structured query language) for queries
+-Examples: MySql, PostgreSQL, Microsoft SQL Server, Oracle.
+
+NoSQL Databases
+-More flexible,designed for unstructured or semi-structured data.
+-Types include document stores (MongoDB), key-value stores (Redis), wide-column stores (Cassandra) and graph Databases (Neo4J)
+
+
+MongoDB
+setting MongoDb
+establishing a connection between server and db
+
+ SCHEMA BUILDING
+ A schema is essentially a blueprint or structure that defines how data is organized in a database. Think of it as the rules or framework that describes what fields exist, what types of values they can hold, and how those fields relate to each other.
+
+IN MONGODB (WITH MONGOOSE)
+Mongodb itself is a schema-less, meaning documents in a collection don't have to follow a strict format. But when using Mongoose
+
+REQUEST
+HEADER
+OPERATION ENDPOINT
+PARAM/BODY
+
+
+ CRUD OPERATIONS
+
+
+
+
+Routing  and Middleware
+Routing maps HTTP Request Methods and URL Paths to handler functions using app.METHOD(path, handler) e.g app.get("/users", ()=>{
+
+
+}), Can also accept multiple handlers or middleware for a route
+
+
+MIDDLEWARES 
+are functions with signature (req, res, next) that can modify request/ response, perform authentication and authorization, logging, validation, or terminate the request by sending a response.
+
+
+
+
+
+
+
+Response and HTTP Status Code
+Status code classes:
+1xx informational,
+2xx success,
+3xx redirection,
+4xx Client side errors,
+5xx Server side errors,
+
+-choose codes that match semantics
+200 ok
+201 created
+204 No Content
+400 Bad request,
+401 Unauthorized,
+403 Forbidden,
+404 Not found,
+409 conflict
+422 Unprocessable Entity
+500 Internal Server errors
+
+REQUEST METHODS
+GET -Read a resource, must be safe and idempotent; Responses include data and 200 or 404 if not found or missing.
+POST -Create a resource or trigger processing; not idempotent; Responses include 201 created with location or 200 with result.
+DELETE -Remove a resource; idempotent (repeated deletes same effect); return 204 no content or success or 404 if not found.
+PUT -Replace a resource entirely; idempotent; sends the full resource representation and returns 200 or 204 (or 201 if created);
+PATCH -Partial update of a resource; not necessarily idempotent ( depends on patch )
